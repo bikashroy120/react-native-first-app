@@ -1,5 +1,5 @@
 import { useAuth, useSignUp } from '@clerk/expo'
-import { Link } from 'expo-router'
+import { Link, router } from 'expo-router'
 import { useState } from 'react'
 import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 
@@ -31,8 +31,20 @@ const SignUp = () => {
     if (!error) await signUp.verifications.sendEmailCode();
   }
 
-  
+  const onVerifyPress = async () => {
+    await signUp.verifications.verifyEmailCode({
+      code,
+    })
 
+    if (signUp.status === "complete") {
+      await signUp.finalize({
+        navigate: ({ decorateUrl }) => {
+          const url = decorateUrl("/")
+          router.replace(url as any);
+        }
+      })
+    }
+  }
 
   if (signUp.status === "missing_requirements" &&
     signUp.unverifiedFields.includes("email_address") &&
@@ -60,6 +72,7 @@ const SignUp = () => {
         )}
 
         <TouchableOpacity disabled={isLoading}
+          onPress={() => onVerifyPress()}
           className=' w-full bg-blue-600 py-4 rounded-xl items-center mb-4'
         >
           {isLoading ? (
@@ -135,6 +148,7 @@ const SignUp = () => {
         )}
 
         <TouchableOpacity disabled={isLoading}
+          onPress={onSignUpPress}
           className=' w-full bg-blue-600 py-4 rounded-xl items-center mb-4'
         >
           {isLoading ? (

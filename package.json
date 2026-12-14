@@ -5,6 +5,7 @@
   "dependencies": {
     "@clerk/expo": "^4.18.8",
     "@expo/ui": "~58.1.1",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.2",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
