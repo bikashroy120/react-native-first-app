@@ -46,6 +46,10 @@ const SignUp = () => {
     }
   }
 
+  if (isSignedIn) {
+    return null;
+  }
+
   if (signUp.status === "missing_requirements" &&
     signUp.unverifiedFields.includes("email_address") &&
     signUp.missingFields.length === 0
